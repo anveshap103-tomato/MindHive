@@ -1,16 +1,36 @@
-# React + Vite
+# MindHive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time dashboard with ISS tracking, news, analytics, and an AI chatbot.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **ISS Tracker** — live position, speed, astronaut count, reverse geocoding
+- **News Dashboard** — articles with search, category filter, sort (uses Spaceflight News API by default; NewsAPI for general categories)
+- **Analytics** — ISS speed history chart + news category breakdown
+- **AI Chatbot** — context-aware assistant powered by Llama 3.3 via Hugging Face
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the repo
+2. Copy `.env.example` to `.env` and fill in your keys:
 
-## Expanding the ESLint configuration
+```bash
+cp .env.example .env
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Variable | Required | Where to get it |
+|---|---|---|
+| `VITE_HF_API_KEY` | Yes (chatbot) | [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) |
+| `VITE_NEWS_API_KEY` | No (falls back to space news) | [newsapi.org/register](https://newsapi.org/register) |
+
+3. Install and run:
+
+```bash
+npm install
+npm run dev
+```
+
+## Notes
+
+- NewsAPI free tier only works on `localhost`. For deployment, a backend proxy is needed.
+- The ISS tracker and spaceflight news work without any API keys.
