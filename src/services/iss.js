@@ -19,14 +19,13 @@ export const fetchISSLocation = async () => {
 // Fetch astronauts currently in space
 export const fetchAstronauts = async () => {
   try {
-    const response = await axios.get('https://corsproxy.io/?url=http://api.open-notify.org/astros.json');
-    if (response.data.message === 'success') {
-      return {
-        count: response.data.number,
-        people: response.data.people,
-      };
-    }
-    throw new Error('Failed to fetch astronauts');
+    const response = await axios.get(
+      'https://ll.thespacedevs.com/2.2.0/astronaut/?in_space=true&limit=30&format=json'
+    );
+    const people = response.data.results
+      .filter(a => a.name !== 'Starman')
+      .map(a => ({ name: a.name, craft: a.last_flight ? 'ISS' : 'Unknown' }));
+    return { count: people.length, people };
   } catch (error) {
     console.error('Error fetching astronauts:', error);
     throw error;
