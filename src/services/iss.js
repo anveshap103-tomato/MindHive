@@ -1,19 +1,15 @@
 import axios from 'axios';
 
-const ISS_BASE_URL = 'http://api.open-notify.org';
-
-// Fetch current ISS location
+// Fetch current ISS location + speed (HTTPS)
 export const fetchISSLocation = async () => {
   try {
-    const response = await axios.get(`${ISS_BASE_URL}/iss-now.json`);
-    if (response.data.message === 'success') {
-      return {
-        latitude: parseFloat(response.data.iss_position.latitude),
-        longitude: parseFloat(response.data.iss_position.longitude),
-        timestamp: response.data.timestamp,
-      };
-    }
-    throw new Error('Failed to fetch ISS location');
+    const response = await axios.get('https://api.wheretheiss.at/v1/satellites/25544');
+    return {
+      latitude: response.data.latitude,
+      longitude: response.data.longitude,
+      timestamp: response.data.timestamp,
+      speed: response.data.velocity,
+    };
   } catch (error) {
     console.error('Error fetching ISS location:', error);
     throw error;
@@ -23,7 +19,7 @@ export const fetchISSLocation = async () => {
 // Fetch astronauts currently in space
 export const fetchAstronauts = async () => {
   try {
-    const response = await axios.get(`${ISS_BASE_URL}/astros.json`);
+    const response = await axios.get('https://corsproxy.io/?url=http://api.open-notify.org/astros.json');
     if (response.data.message === 'success') {
       return {
         count: response.data.number,

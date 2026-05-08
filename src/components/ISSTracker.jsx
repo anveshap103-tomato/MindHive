@@ -58,11 +58,7 @@ export default function ISSTracker({ onDataUpdate, onAstrosUpdate, onSpeedUpdate
   const fetchLocation = useCallback(async (isManual = false) => {
     try {
       const pos = await fetchISSLocation();
-      let spd = 0;
-      if (prevPosRef.current) {
-        spd = calculateSpeed(prevPosRef.current, pos);
-        if (spd > 30000 || spd < 0) spd = 27600; // sanity clamp
-      }
+      const spd = pos.speed || 27600;
       prevPosRef.current = pos;
       setSpeed(spd);
       setCurrentPos(pos);
